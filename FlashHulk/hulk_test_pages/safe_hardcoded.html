@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Safe hardcoded URL</title>
+</head>
+<body>
+    <h1>Safe hardcoded URL</h1>
+    <p>Case ID: safe_hardcoded</p>
+    <p>Expected: Safe</p>
+    <script>
+
+var script = document.createElement('script');
+script.src = 'https://cdn.example.com/lib.js';
+document.body.appendChild(script);
+
+    </script>
+</body>
+</html>

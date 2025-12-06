@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: MathJax window.MathJax</title>
+</head>
+<body>
+    <h1>MathJax window.MathJax</h1>
+    <p>Case ID: mathjax_config</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+if (!window.MathJax) {
+    window.MathJax = {};
+}
+if (window.MathJax.AuthorConfig && window.MathJax.AuthorConfig.root) {
+    var script = document.createElement('script');
+    script.src = window.MathJax.AuthorConfig.root + '/MathJax.js';
+    document.head.appendChild(script);
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Nested window config</title>
+</head>
+<body>
+    <h1>Nested window config</h1>
+    <p>Case ID: nested_config</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+window.APP = window.APP || {};
+if (window.APP.config && window.APP.config.apiUrl) {
+    fetch(window.APP.config.apiUrl + '/users');
+}
+
+    </script>
+</body>
+</html>

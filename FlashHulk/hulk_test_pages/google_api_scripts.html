@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Google API document.scripts</title>
+</head>
+<body>
+    <h1>Google API document.scripts</h1>
+    <p>Case ID: google_api_scripts</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+var e = document.scripts || document.getElementsByTagName("script") || [];
+for (var h = 0; h < e.length; ++h) {
+    var k = e[h];
+    if (k.src && k.src.indexOf('api.js') !== -1) {
+        var config = k.textContent;
+        if (config) {
+            (new Function("return (" + config + ")"))();
+        }
+    }
+}
+
+    </script>
+</body>
+</html>

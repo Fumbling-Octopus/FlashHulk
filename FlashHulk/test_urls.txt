@@ -1,0 +1,5 @@
+﻿ctftime.org
+portswigger.net
+blog.huli.tw
+gist.github.com
+www.securitum.com

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Webpack currentScript.src</title>
+</head>
+<body>
+    <h1>Webpack currentScript.src</h1>
+    <p>Case ID: webpack_currentscript</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+(function() {
+    var doc = document;
+    if (doc.currentScript) {
+        var scriptUrl = doc.currentScript.src;
+        var script = document.createElement('script');
+        script.src = scriptUrl.replace(/[^/]+$/, 'chunk.js');
+        document.body.appendChild(script);
+    }
+})();
+
+    </script>
+</body>
+</html>

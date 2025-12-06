@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: document.forms collection</title>
+</head>
+<body>
+    <h1>document.forms collection</h1>
+    <p>Case ID: forms_collection</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+var form = document.forms['settings'];
+if (form) {
+    form.action = form.dataset.endpoint || '/api/save';
+    form.submit();
+}
+
+    </script>
+</body>
+</html>

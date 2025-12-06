@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Plotly PLOTLYENV</title>
+</head>
+<body>
+    <h1>Plotly PLOTLYENV</h1>
+    <p>Case ID: plotly_env</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+if (window.PLOTLYENV && window.PLOTLYENV.BASE_URL) {
+    fetch(window.PLOTLYENV.BASE_URL + '/api/data')
+        .then(r => r.json());
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: innerHTML with getElementById</title>
+</head>
+<body>
+    <h1>innerHTML with getElementById</h1>
+    <p>Case ID: innerhtml_sink</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+var template = document.getElementById('template');
+if (template) {
+    document.body.innerHTML = template.innerHTML;
+}
+
+    </script>
+</body>
+</html>

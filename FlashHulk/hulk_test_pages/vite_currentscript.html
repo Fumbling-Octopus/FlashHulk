@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Vite currentScript</title>
+</head>
+<body>
+    <h1>Vite currentScript</h1>
+    <p>Case ID: vite_currentscript</p>
+    <p>Expected: Vulnerable</p>
+    <script>
+
+const base = document.currentScript.src.replace(/\/[^/]+$/, '');
+import(base + '/module.js').then(m => m.init());
+
+    </script>
+</body>
+</html>

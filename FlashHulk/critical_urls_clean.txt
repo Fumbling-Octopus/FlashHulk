@@ -1,0 +1,13 @@
+﻿buer.haus/2024/02/23/go-go-xss-gadgets-chaining-a-dom-clobbering-exploit-in-the-wild/
+www.securitum.com/insights.html
+blog.huli.tw/2021/01/23/en/dom-clobbering/
+sec.stealthcopter.com/intigriti-july-2024-ctf-challenge-memo/
+lebr0nli.github.io/blog/security/fwordCTF2021/#shisui-web
+web.archive.org/web/20220524204523/https://blog.bi0s.in/2021/08/30/Web/Fword-CTF-2021-Shisui-Write-up/
+ctftime.org/writeup/37463
+wizer-ctf.com/writeups/ctf14.html
+gist.github.com/terjanq/e2198440c4fdfbdec43e921b600d4a1d#recaptcha-for-the-rescue
+ctftime.org/writeup/23580
+ctftime.org/writeup/32719
+portswigger.net/web-security/dom-based/dom-clobbering/lab-dom-xss-exploiting-dom-clobbering
+portswigger.net/web-security/dom-based/dom-clobbering/lab-dom-clobbering-attributes-to-bypass-html-filters

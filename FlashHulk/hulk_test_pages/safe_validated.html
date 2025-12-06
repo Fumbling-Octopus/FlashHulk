@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test: Safe validated input</title>
+</head>
+<body>
+    <h1>Safe validated input</h1>
+    <p>Case ID: safe_validated</p>
+    <p>Expected: Safe</p>
+    <script>
+
+var config = document.getElementById('config');
+if (config && config.dataset.url) {
+    var url = config.dataset.url;
+    if (url.startsWith('https://trusted.com/')) {
+        fetch(url);
+    }
+}
+
+    </script>
+</body>
+</html>

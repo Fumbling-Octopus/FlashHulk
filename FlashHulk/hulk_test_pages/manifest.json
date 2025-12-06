@@ -1,0 +1,72 @@
+[
+  {
+    "id": "webpack_currentscript",
+    "file": "webpack_currentscript.html",
+    "vulnerable": true,
+    "cve": "CVE-2024-43788",
+    "expected_pattern": "currentScript"
+  },
+  {
+    "id": "google_api_scripts",
+    "file": "google_api_scripts.html",
+    "vulnerable": true,
+    "cve": "Google API Client",
+    "expected_pattern": "scripts"
+  },
+  {
+    "id": "mathjax_config",
+    "file": "mathjax_config.html",
+    "vulnerable": true,
+    "cve": "CVE-2024-43805",
+    "expected_pattern": "windowUndefined"
+  },
+  {
+    "id": "vite_currentscript",
+    "file": "vite_currentscript.html",
+    "vulnerable": true,
+    "cve": "CVE-2024-45812",
+    "expected_pattern": "currentScript"
+  },
+  {
+    "id": "plotly_env",
+    "file": "plotly_env.html",
+    "vulnerable": true,
+    "cve": null,
+    "expected_pattern": "windowUndefined"
+  },
+  {
+    "id": "safe_hardcoded",
+    "file": "safe_hardcoded.html",
+    "vulnerable": false,
+    "cve": null,
+    "expected_pattern": null
+  },
+  {
+    "id": "safe_validated",
+    "file": "safe_validated.html",
+    "vulnerable": false,
+    "cve": null,
+    "expected_pattern": null
+  },
+  {
+    "id": "forms_collection",
+    "file": "forms_collection.html",
+    "vulnerable": true,
+    "cve": null,
+    "expected_pattern": "namedCollections"
+  },
+  {
+    "id": "nested_config",
+    "file": "nested_config.html",
+    "vulnerable": true,
+    "cve": null,
+    "expected_pattern": "windowUndefined"
+  },
+  {
+    "id": "innerhtml_sink",
+    "file": "innerhtml_sink.html",
+    "vulnerable": true,
+    "cve": null,
+    "expected_pattern": "getElementById"
+  }
+]
