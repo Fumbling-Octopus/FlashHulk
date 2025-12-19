@@ -129,7 +129,8 @@ class URLValidator:
                 domain = domain.split(':')[0]
             
             domain = domain.lower()
-            
+            if domain in ('localhost', '127.0.0.1'):
+                return url, None
             # Simple validation: must have at least one dot
             if '.' not in domain:
                 return url, f"Invalid domain (no TLD): {domain}"

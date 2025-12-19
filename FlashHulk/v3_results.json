@@ -1,0 +1,931 @@
+{
+  "version": "3.0.0",
+  "results": [
+    {
+      "url": "invalid",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "ERROR",
+      "sources": [],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": "Invalid URL format",
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/simple/simple-005.html",
+      "score": 45,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "scripts_collection",
+          "weight": 45,
+          "line": 13,
+          "match": "document.scripts"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [
+        {
+          "name": "scriptsCollection_to_src",
+          "weight": 45,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 15
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "scriptsCollection_to_src",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/simple/simple-002.html",
+      "score": 40,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "document_named",
+          "weight": 35,
+          "line": 13,
+          "match": "document.settings"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "fetch",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 14,
+          "match": "fetch(settings.endpoint + '/data')"
+        },
+        {
+          "name": "fetch_variable",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 14,
+          "match": "fetch(settings"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "documentNamed_to_fetch",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 14
+        }
+      ],
+      "sink_types": {
+        "CSRF": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "documentNamed_to_fetch",
+          "sink_type": "CSRF"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/simple/simple-004.html",
+      "score": 50,
+      "confirmed_patterns": 1,
+      "risk_level": "CRITICAL",
+      "sources": [
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 13,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 13,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 13,
+          "match": "currentScript.src"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "script_src",
+          "weight": 50,
+          "sink_type": "XSS",
+          "line": 16,
+          "match": ".src = baseUrl + "
+        },
+        {
+          "name": "createElement_script",
+          "weight": 35,
+          "sink_type": "XSS",
+          "line": 15,
+          "match": "createElement('script'"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "currentScript_to_scriptSrc",
+          "weight": 50,
+          "sink_type": "XSS",
+          "cves": [
+            "CVE-2024-43788",
+            "CVE-2024-45812",
+            "CVE-2024-47068"
+          ],
+          "source_line": 13,
+          "sink_line": 16
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "currentScript_to_scriptSrc",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/simple/simple-003.html",
+      "score": 75,
+      "confirmed_patterns": 2,
+      "risk_level": "CRITICAL",
+      "sources": [
+        {
+          "name": "window_or_default",
+          "weight": 40,
+          "line": 13,
+          "match": "window.remote || {}"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "location_href",
+          "weight": 40,
+          "sink_type": "Open Redirect",
+          "line": 16,
+          "match": "location.href ="
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "windowConfig_to_location",
+          "weight": 40,
+          "sink_type": "Open Redirect",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 16
+        },
+        {
+          "name": "nested_to_location",
+          "weight": 35,
+          "sink_type": "Open Redirect",
+          "cves": [],
+          "source_line": 14,
+          "sink_line": 16
+        }
+      ],
+      "sink_types": {
+        "Open Redirect": 2
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "windowConfig_to_location",
+          "sink_type": "Open Redirect"
+        },
+        {
+          "gadget": "nested_to_location",
+          "sink_type": "Open Redirect"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/medium/medium-001.html",
+      "score": 40,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_or_default",
+          "weight": 40,
+          "line": 13,
+          "match": "window.APP || {}"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "fetch",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 16,
+          "match": "fetch(apiBase + '/users')"
+        },
+        {
+          "name": "fetch_variable",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 16,
+          "match": "fetch(apiBase"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "windowConfig_to_fetch",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 16
+        }
+      ],
+      "sink_types": {
+        "CSRF": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "windowConfig_to_fetch",
+          "sink_type": "CSRF"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/medium/medium-002.html",
+      "score": 45,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_or_default",
+          "weight": 40,
+          "line": 13,
+          "match": "window.urlPrefix || ''"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "script_src",
+          "weight": 50,
+          "sink_type": "XSS",
+          "line": 16,
+          "match": ".src = fullUrl"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "windowConfig_to_scriptSrc",
+          "weight": 45,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 16
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "windowConfig_to_scriptSrc",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/medium/medium-003.html",
+      "score": 35,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_direct",
+          "weight": 30,
+          "line": 13,
+          "match": "var el = window.configElement;"
+        },
+        {
+          "name": "dataset_access",
+          "weight": 30,
+          "line": 14,
+          "match": ".dataset.endpoint"
+        },
+        {
+          "name": "dataset_access",
+          "weight": 30,
+          "line": 15,
+          "match": ".dataset.endpoint"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "fetch",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 15,
+          "match": "fetch(el.dataset.endpoint)"
+        },
+        {
+          "name": "fetch_variable",
+          "weight": 40,
+          "sink_type": "CSRF",
+          "line": 15,
+          "match": "fetch(el"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "dataset_to_fetch",
+          "weight": 35,
+          "sink_type": "CSRF",
+          "cves": [],
+          "source_line": 14,
+          "sink_line": 15
+        }
+      ],
+      "sink_types": {
+        "CSRF": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "dataset_to_fetch",
+          "sink_type": "CSRF"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/medium/medium-004.html",
+      "score": 45,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_or_default",
+          "weight": 40,
+          "line": 13,
+          "match": "window.pageContent || {}"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "innerHTML",
+          "weight": 45,
+          "sink_type": "XSS",
+          "line": 15,
+          "match": ".innerHTML ="
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "windowConfig_to_innerHTML",
+          "weight": 45,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 15
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "windowConfig_to_innerHTML",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/complex/complex-001.html",
+      "score": 20,
+      "confirmed_patterns": 0,
+      "risk_level": "MEDIUM",
+      "sources": [
+        {
+          "name": "window_direct",
+          "weight": 30,
+          "line": 13,
+          "match": "var config = window.appConfig;"
+        }
+      ],
+      "sinks": [
+        {
+          "name": "script_src",
+          "weight": 50,
+          "sink_type": "XSS",
+          "line": 18,
+          "match": ".src = url"
+        },
+        {
+          "name": "createElement_script",
+          "weight": 35,
+          "sink_type": "XSS",
+          "line": 17,
+          "match": "createElement('script'"
+        }
+      ],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/medium/medium-005.html",
+      "score": 27,
+      "confirmed_patterns": 1,
+      "risk_level": "MEDIUM",
+      "sources": [],
+      "sinks": [
+        {
+          "name": "script_src",
+          "weight": 50,
+          "sink_type": "XSS",
+          "line": 15,
+          "match": ".src = "
+        },
+        {
+          "name": "createElement_script",
+          "weight": 35,
+          "sink_type": "XSS",
+          "line": 14,
+          "match": "createElement('script'"
+        }
+      ],
+      "confirmed": [
+        {
+          "name": "windowConfig_to_scriptSrc",
+          "weight": 45,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 15
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": true,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "windowConfig_to_scriptSrc",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/complex/complex-002.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "document_named",
+          "weight": 35,
+          "line": 13,
+          "match": "document.plugins"
+        },
+        {
+          "name": "document_collections",
+          "weight": 40,
+          "line": 13,
+          "match": "document.plugins"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 16,
+          "match": "p.src"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 17,
+          "match": "p.src"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/complex/complex-003.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "window_or_default",
+          "weight": 40,
+          "line": 13,
+          "match": "window.eventHandlers || {}"
+        },
+        {
+          "name": "async_timeout",
+          "weight": 15,
+          "line": 14,
+          "match": "setTimeout(function"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/complex/complex-004.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": true,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/realworld/realworld-001.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 15,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 17,
+          "match": "document_currentScript.src"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/realworld/realworld-002.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "window_direct",
+          "weight": 30,
+          "line": 14,
+          "match": "var MathJax = window.MathJax;"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/realworld/realworld-003.html",
+      "score": 35,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 14,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "dataset_access",
+          "weight": 30,
+          "line": 16,
+          "match": ".dataset.api"
+        },
+        {
+          "name": "dataset_access",
+          "weight": 30,
+          "line": 17,
+          "match": ".dataset.domain"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [
+        {
+          "name": "dataset_to_fetch",
+          "weight": 35,
+          "sink_type": "CSRF",
+          "cves": [],
+          "source_line": 16,
+          "sink_line": 14
+        }
+      ],
+      "sink_types": {
+        "CSRF": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "dataset_to_fetch",
+          "sink_type": "CSRF"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/realworld/realworld-004.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 13,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 14,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "document_named",
+          "weight": 35,
+          "line": 17,
+          "match": "document.baseURI"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 15,
+          "match": "CURRENT_SCRIPT.src"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 16,
+          "match": "CURRENT_SCRIPT.src"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/realworld/realworld-005.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "currentScript",
+          "weight": 50,
+          "line": 14,
+          "match": "document.currentScript"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 17,
+          "match": "currentScript.src"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/edge/edge-001.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "document_named",
+          "weight": 35,
+          "line": 13,
+          "match": "document.icon"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 14,
+          "match": "icon.href"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 15,
+          "match": "icon.href"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 15,
+          "match": "icon.href"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    },
+    {
+      "url": "http://localhost:8888/edge/edge-002.html",
+      "score": 30,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_direct",
+          "weight": 30,
+          "line": 13,
+          "match": "var resource = window.externalResource;"
+        },
+        {
+          "name": "object_data",
+          "weight": 25,
+          "line": 14,
+          "match": ".data"
+        },
+        {
+          "name": "object_data",
+          "weight": 25,
+          "line": 15,
+          "match": ".data"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [
+        {
+          "name": "object_data_flow",
+          "weight": 30,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 7
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "object_data_flow",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/edge/edge-003.html",
+      "score": 30,
+      "confirmed_patterns": 1,
+      "risk_level": "HIGH",
+      "sources": [
+        {
+          "name": "window_direct",
+          "weight": 30,
+          "line": 13,
+          "match": "var media = window.mediaPlayer;"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 14,
+          "match": "media.src"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 15,
+          "match": "media.src"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [
+        {
+          "name": "object_data_flow",
+          "weight": 30,
+          "sink_type": "XSS",
+          "cves": [],
+          "source_line": 13,
+          "sink_line": 7
+        }
+      ],
+      "sink_types": {
+        "XSS": 1
+      },
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": [
+        {
+          "gadget": "object_data_flow",
+          "sink_type": "XSS"
+        }
+      ]
+    },
+    {
+      "url": "http://localhost:8888/edge/edge-004.html",
+      "score": 0,
+      "confirmed_patterns": 0,
+      "risk_level": "LOW",
+      "sources": [
+        {
+          "name": "document_named",
+          "weight": 35,
+          "line": 13,
+          "match": "document.mapLink"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 14,
+          "match": "link.href"
+        },
+        {
+          "name": "element_src_href_read",
+          "weight": 30,
+          "line": 15,
+          "match": "link.href"
+        }
+      ],
+      "sinks": [],
+      "confirmed": [],
+      "sink_types": {},
+      "has_fp_indicators": false,
+      "error": null,
+      "exploits": []
+    }
+  ],
+  "summary": {
+    "total": 23,
+    "successful": 22,
+    "errors": 1,
+    "high_risk": 11,
+    "critical": 2,
+    "confirmed_patterns": 13,
+    "exploits_generated": 13
+  },
+  "errors": [
+    {
+      "url": "\ufeffhttp://localhost:8888/simple/simple-001.html",
+      "error": "Invalid URL format"
+    }
+  ]
+}
